@@ -1,0 +1,72 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Device is already configured",
+            "no_devices_found": "No devices found on the network",
+            "not_supported": "Device not supported"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "bluetooth_confirm": {
+                "data": {
+                    "region": "Region",
+                    "tank_type": "Tank type"
+                },
+                "data_description": {
+                    "region": "The region selected for your account in the ROTAREX DIMES app.",
+                    "tank_type": "The tank type selected for this sensor in the ROTAREX DIMES app."
+                },
+                "description": "Do you want to set up {name}?\n\nHome Assistant reads this sensor directly over Bluetooth, so readings are live but only update while it is within Bluetooth range. To follow a sensor that is away from Home Assistant, use the Rotarex DIMES SRG integration instead, which gets the readings that the ROTAREX DIMES app uploads."
+            },
+            "user": {
+                "data": {
+                    "address": "Device",
+                    "region": "Region",
+                    "tank_type": "Tank type"
+                },
+                "data_description": {
+                    "address": "The Dimes Wave sensor you want to set up.",
+                    "region": "The region selected for your account in the ROTAREX DIMES app.",
+                    "tank_type": "The tank type selected for this sensor in the ROTAREX DIMES app."
+                },
+                "description": "Choose the sensor to set up.\n\nHome Assistant reads it directly over Bluetooth, so readings are live but only update while it is within Bluetooth range. To follow a sensor that is away from Home Assistant, use the Rotarex DIMES SRG integration instead, which gets the readings that the ROTAREX DIMES app uploads."
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "level": {
+                "name": "Level"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "region": "Region",
+                    "tank_type": "Tank type"
+                },
+                "data_description": {
+                    "region": "The region selected for your account in the ROTAREX DIMES app.",
+                    "tank_type": "The tank type selected for this sensor in the ROTAREX DIMES app."
+                }
+            }
+        }
+    },
+    "selector": {
+        "region": {
+            "options": {
+                "europe": "Europe",
+                "other": "Other"
+            }
+        },
+        "tank_type": {
+            "options": {
+                "camping_cylinder": "Camping cylinder",
+                "camping_smart": "Camping smart",
+                "camping_tank": "Camping tank"
+            }
+        }
+    }
+}
