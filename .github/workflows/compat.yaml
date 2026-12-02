@@ -1,0 +1,42 @@
+name: Home Assistant compatibility
+
+# Tests against the newest Home Assistant, while the Tests workflow
+# keeps checking the minimum version from hacs.json
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # hassio is imported by the Bluetooth stack, and kegtron also matches
+  # manufacturer ID 0xFFFF, so it inspects the test advertisements
+  EXTRA_DOMAINS: hassio kegtron
+
+jobs:
+  tests:
+    name: Home Assistant ${{ matrix.channel }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: [stable, beta]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Find the latest Home Assistant version
+        id: ha
+        run: |
+          pip install packaging
+          python .github/scripts/ha_version.py ${{ matrix.channel }} >> "$GITHUB_OUTPUT"
+      - name: Install Home Assistant ${{ steps.ha.outputs.version }}
+        run: |
+          pip install "homeassistant==${{ steps.ha.outputs.version }}" "pytest-homeassistant==${{ steps.ha.outputs.version }}" pytest-cov
+          python .github/scripts/test_requirements.py $EXTRA_DOMAINS > requirements_compat.txt
+          pip install -r requirements_compat.txt
+      - name: Run tests
+        run: pytest --cov=custom_components --cov-report=term-missing
