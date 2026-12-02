@@ -1,7 +1,7 @@
 homeassistant==2026.11.3
 pytest-homeassistant==2026.11.3
 pytest-cov==7.0.0
-rotarex-dimes-ble==0.1.0
+rotarex-dimes-ble==0.1.1
 # Bluetooth stack of Home Assistant 2026.11.3, installed on demand outside tests
 aiohasupervisor==0.8.1
 aiousbwatcher==1.1.2

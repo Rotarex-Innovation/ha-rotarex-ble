@@ -12,7 +12,7 @@ from syrupy.assertion import SnapshotAssertion
 
 from custom_components.rotarex_ble.const import CONF_TANK_TYPE
 
-from . import DIMES_SERVICE_INFO
+from . import DIMES_SERVICE_INFO, make_service_info
 
 LEVEL_ENTITY_ID = "sensor.dimes_wave_eeff_level"
 
@@ -53,3 +53,26 @@ async def test_level_follows_tank_settings(
     # A camping tank adds 1 to the raw level of 20, unlike the default settings
     assert (state := hass.states.get(LEVEL_ENTITY_ID))
     assert state.state == "21"
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        pytest.param(bytes.fromhex("00000000"), id="reset_zeros"),
+        pytest.param(bytes.fromhex("01000000"), id="reset_with_status_flag"),
+        pytest.param(bytes.fromhex("0000fefe"), id="no_measurement_yet"),
+    ],
+)
+async def test_no_reading_before_first_measurement(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry, payload: bytes
+) -> None:
+    """Test start-up payloads after a battery change create no false readings."""
+    mock_config_entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    inject_bluetooth_service_info_bleak(hass, make_service_info(payload=payload))
+    await hass.async_block_till_done()
+
+    assert hass.states.get(LEVEL_ENTITY_ID) is None
+    assert hass.states.get("sensor.dimes_wave_eeff_battery") is None
