@@ -95,6 +95,14 @@ The level depends on the unit and the tank type. In the ROTAREX DIMES app, check
 
 Home Assistant has not received a broadcast from the sensor for a while. Make sure the sensor is within range of Home Assistant or of a Bluetooth proxy, and check its batteries.
 
+## Reporting a problem
+
+1. Go to **Settings** > **Devices & services** > **Rotarex DIMES SRG Bluetooth**.
+2. Open the three dots menu and select **Download diagnostics**.
+3. Open an issue at https://github.com/Rotarex-Innovation/ha-rotarex-ble/issues and attach the file.
+
+The diagnostics file never contains your password or email address.
+
 ## Removal
 
 1. Go to **Settings** > **Devices & services**, select **Rotarex DIMES SRG Bluetooth**, and delete each sensor.
