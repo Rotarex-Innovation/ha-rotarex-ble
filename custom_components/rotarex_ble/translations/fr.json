@@ -1,0 +1,72 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "L'appareil est déjà configuré",
+            "no_devices_found": "Aucun capteur Dimes Wave trouvé à portée Bluetooth",
+            "not_supported": "Appareil non pris en charge"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "bluetooth_confirm": {
+                "data": {
+                    "region": "Unité",
+                    "tank_type": "Type de réservoir"
+                },
+                "data_description": {
+                    "region": "L'unité choisie dans l'application ROTAREX DIMES : L/kg pour l'Europe, GAL/Lbs pour les autres pays.",
+                    "tank_type": "Le type de réservoir choisi pour ce capteur dans l'application ROTAREX DIMES."
+                },
+                "description": "Voulez-vous configurer {name} ?\n\nHome Assistant lit ce capteur directement en Bluetooth : les valeurs sont en direct, mais ne sont mises à jour que tant qu'il est à portée Bluetooth. Pour suivre un capteur éloigné de Home Assistant, utilisez plutôt l'intégration Rotarex DIMES SRG, qui récupère les valeurs envoyées par l'application ROTAREX DIMES."
+            },
+            "user": {
+                "data": {
+                    "address": "Appareil",
+                    "region": "Unité",
+                    "tank_type": "Type de réservoir"
+                },
+                "data_description": {
+                    "address": "Le capteur Dimes Wave que vous voulez configurer.",
+                    "region": "L'unité choisie dans l'application ROTAREX DIMES : L/kg pour l'Europe, GAL/Lbs pour les autres pays.",
+                    "tank_type": "Le type de réservoir choisi pour ce capteur dans l'application ROTAREX DIMES."
+                },
+                "description": "Choisissez le capteur à configurer.\n\nHome Assistant lit ce capteur directement en Bluetooth : les valeurs sont en direct, mais ne sont mises à jour que tant qu'il est à portée Bluetooth. Pour suivre un capteur éloigné de Home Assistant, utilisez plutôt l'intégration Rotarex DIMES SRG, qui récupère les valeurs envoyées par l'application ROTAREX DIMES."
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "level": {
+                "name": "Niveau"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "region": "Unité",
+                    "tank_type": "Type de réservoir"
+                },
+                "data_description": {
+                    "region": "L'unité choisie dans l'application ROTAREX DIMES : L/kg pour l'Europe, GAL/Lbs pour les autres pays.",
+                    "tank_type": "Le type de réservoir choisi pour ce capteur dans l'application ROTAREX DIMES."
+                }
+            }
+        }
+    },
+    "selector": {
+        "region": {
+            "options": {
+                "europe": "Europe (L/kg)",
+                "other": "Autres (GAL/Lbs)"
+            }
+        },
+        "tank_type": {
+            "options": {
+                "camping_cylinder": "Camping Cylinder",
+                "camping_smart": "Camping Smart",
+                "camping_tank": "Camping Tank"
+            }
+        }
+    }
+}

@@ -1,0 +1,72 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "El dispositivo ya está configurado",
+            "no_devices_found": "No se encontró ningún sensor Dimes Wave dentro del alcance Bluetooth",
+            "not_supported": "Dispositivo no compatible"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "bluetooth_confirm": {
+                "data": {
+                    "region": "Unidad",
+                    "tank_type": "Tipo de depósito"
+                },
+                "data_description": {
+                    "region": "La unidad seleccionada en la aplicación ROTAREX DIMES: L/kg para Europa, GAL/Lbs para otros países.",
+                    "tank_type": "El tipo de depósito seleccionado para este sensor en la aplicación ROTAREX DIMES."
+                },
+                "description": "¿Quieres configurar {name}?\n\nHome Assistant lee este sensor directamente por Bluetooth, así que los valores son en tiempo real, pero solo se actualizan mientras está dentro del alcance Bluetooth. Para seguir un sensor que está lejos de Home Assistant, usa en su lugar la integración Rotarex DIMES SRG, que obtiene los valores que sube la aplicación ROTAREX DIMES."
+            },
+            "user": {
+                "data": {
+                    "address": "Dispositivo",
+                    "region": "Unidad",
+                    "tank_type": "Tipo de depósito"
+                },
+                "data_description": {
+                    "address": "El sensor Dimes Wave que quieres configurar.",
+                    "region": "La unidad seleccionada en la aplicación ROTAREX DIMES: L/kg para Europa, GAL/Lbs para otros países.",
+                    "tank_type": "El tipo de depósito seleccionado para este sensor en la aplicación ROTAREX DIMES."
+                },
+                "description": "Elige el sensor que quieres configurar.\n\nHome Assistant lee este sensor directamente por Bluetooth, así que los valores son en tiempo real, pero solo se actualizan mientras está dentro del alcance Bluetooth. Para seguir un sensor que está lejos de Home Assistant, usa en su lugar la integración Rotarex DIMES SRG, que obtiene los valores que sube la aplicación ROTAREX DIMES."
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "level": {
+                "name": "Nivel"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "region": "Unidad",
+                    "tank_type": "Tipo de depósito"
+                },
+                "data_description": {
+                    "region": "La unidad seleccionada en la aplicación ROTAREX DIMES: L/kg para Europa, GAL/Lbs para otros países.",
+                    "tank_type": "El tipo de depósito seleccionado para este sensor en la aplicación ROTAREX DIMES."
+                }
+            }
+        }
+    },
+    "selector": {
+        "region": {
+            "options": {
+                "europe": "Europa (L/kg)",
+                "other": "Otros (GAL/Lbs)"
+            }
+        },
+        "tank_type": {
+            "options": {
+                "camping_cylinder": "Camping Cylinder",
+                "camping_smart": "Camping Smart",
+                "camping_tank": "Camping Tank"
+            }
+        }
+    }
+}

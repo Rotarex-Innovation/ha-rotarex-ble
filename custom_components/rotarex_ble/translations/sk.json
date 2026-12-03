@@ -1,0 +1,72 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Zariadenie je už nakonfigurované",
+            "no_devices_found": "V dosahu Bluetooth sa nenašiel žiadny senzor Dimes Wave",
+            "not_supported": "Zariadenie nie je podporované"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "bluetooth_confirm": {
+                "data": {
+                    "region": "Jednotka",
+                    "tank_type": "Typ nádrže"
+                },
+                "data_description": {
+                    "region": "Jednotka zvolená v aplikácii ROTAREX DIMES: L/kg pre Európu, GAL/Lbs pre ostatné krajiny.",
+                    "tank_type": "Typ nádrže zvolený pre tento senzor v aplikácii ROTAREX DIMES."
+                },
+                "description": "Chcete nastaviť {name}?\n\nHome Assistant číta tento senzor priamo cez Bluetooth, takže hodnoty sú aktuálne, ale aktualizujú sa len vtedy, keď je v dosahu Bluetooth. Ak chcete sledovať senzor, ktorý je ďaleko od Home Assistant, použite namiesto toho integráciu Rotarex DIMES SRG, ktorá získava hodnoty nahrané aplikáciou ROTAREX DIMES."
+            },
+            "user": {
+                "data": {
+                    "address": "Zariadenie",
+                    "region": "Jednotka",
+                    "tank_type": "Typ nádrže"
+                },
+                "data_description": {
+                    "address": "Senzor Dimes Wave, ktorý chcete nastaviť.",
+                    "region": "Jednotka zvolená v aplikácii ROTAREX DIMES: L/kg pre Európu, GAL/Lbs pre ostatné krajiny.",
+                    "tank_type": "Typ nádrže zvolený pre tento senzor v aplikácii ROTAREX DIMES."
+                },
+                "description": "Vyberte senzor, ktorý chcete nastaviť.\n\nHome Assistant číta tento senzor priamo cez Bluetooth, takže hodnoty sú aktuálne, ale aktualizujú sa len vtedy, keď je v dosahu Bluetooth. Ak chcete sledovať senzor, ktorý je ďaleko od Home Assistant, použite namiesto toho integráciu Rotarex DIMES SRG, ktorá získava hodnoty nahrané aplikáciou ROTAREX DIMES."
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "level": {
+                "name": "Hladina"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "region": "Jednotka",
+                    "tank_type": "Typ nádrže"
+                },
+                "data_description": {
+                    "region": "Jednotka zvolená v aplikácii ROTAREX DIMES: L/kg pre Európu, GAL/Lbs pre ostatné krajiny.",
+                    "tank_type": "Typ nádrže zvolený pre tento senzor v aplikácii ROTAREX DIMES."
+                }
+            }
+        }
+    },
+    "selector": {
+        "region": {
+            "options": {
+                "europe": "Európa (L/kg)",
+                "other": "Iné (GAL/Lbs)"
+            }
+        },
+        "tank_type": {
+            "options": {
+                "camping_cylinder": "Camping Cylinder",
+                "camping_smart": "Camping Smart",
+                "camping_tank": "Camping Tank"
+            }
+        }
+    }
+}

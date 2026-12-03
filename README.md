@@ -17,7 +17,7 @@ Use this integration when your sensors stay near Home Assistant, for example at 
 
 ## Installation
 
-Home Assistant 2026.11 or later is required.
+Home Assistant 2026.11 or later is required. The integration is available in English, French, German, Spanish, Russian and Slovak, like the ROTAREX DIMES app, and follows the language of your Home Assistant user.
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Rotarex-Innovation&repository=ha-rotarex-ble&category=integration)
 
@@ -29,7 +29,7 @@ Home Assistant 2026.11 or later is required.
 
 1. A working [Bluetooth](https://www.home-assistant.io/integrations/bluetooth/) setup in Home Assistant, either with a local Bluetooth adapter or with an [ESPHome Bluetooth proxy](https://www.home-assistant.io/integrations/bluetooth/#remote-adapters-bluetooth-proxies) near the sensor. Passive scanning is enough.
 2. The sensor installed on the cylinder or tank and powered. It does not need to be paired with the ROTAREX DIMES app.
-3. If you use the app: the region of your account and the tank type of the sensor, as selected in the app. Home Assistant uses them to show the same level as the app.
+3. If you use the app: the unit and the tank type of the sensor, as selected in the app. Home Assistant uses them to show the same level as the app.
 
 ## Configuration
 
@@ -37,8 +37,8 @@ After installation, Home Assistant discovers the sensors automatically when they
 
 | Field | Description |
 | --- | --- |
-| Region | The region selected for your account in the ROTAREX DIMES app: **Europe** or **Other**. |
-| Tank type | The tank type selected for this sensor in the ROTAREX DIMES app: **Camping cylinder**, **Camping smart**, or **Camping tank**. |
+| Unit | The unit selected in the ROTAREX DIMES app: **Europe (L/kg)** or **Other (GAL/Lbs)**. |
+| Tank type | The tank type selected for this sensor in the ROTAREX DIMES app: **Camping Cylinder**, **Camping Smart**, or **Camping Tank**. |
 
 To change them later, go to **Settings** > **Devices & services** > **Rotarex DIMES SRG Bluetooth**, and select **Configure** next to the sensor. The integration reloads with the new settings.
 
@@ -76,7 +76,7 @@ The sensor broadcasts its readings continuously over Bluetooth and measures the 
 
 - The sensor must stay within Bluetooth range of Home Assistant or of a Bluetooth proxy. When it is out of range, its entities become unavailable. To follow a sensor that is far away, use [Rotarex DIMES SRG](https://github.com/Rotarex-Innovation/ha-rotarex).
 - The tank names from the ROTAREX DIMES app are not broadcast by the sensor. You can rename the devices in Home Assistant.
-- The integration does not know the region and tank type selected in the app. If they differ from the settings in Home Assistant, the level in Home Assistant differs from the level in the app.
+- The integration does not know the unit and tank type selected in the app. If they differ from the settings in Home Assistant, the level in Home Assistant differs from the level in the app.
 
 ## Troubleshooting
 
@@ -89,7 +89,7 @@ The sensor broadcasts its readings continuously over Bluetooth and measures the 
 
 ### The level is different from the app
 
-The level depends on the region and the tank type. In the ROTAREX DIMES app, check the region of your account and the tank type of the sensor, then select the same values in the options of the sensor in Home Assistant.
+The level depends on the unit and the tank type. In the ROTAREX DIMES app, check the unit and the tank type of the sensor, then select the same values in the options of the sensor in Home Assistant.
 
 ### The entities are unavailable
 

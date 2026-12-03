@@ -1,0 +1,72 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Устройство уже настроено",
+            "no_devices_found": "Датчик Dimes Wave в зоне действия Bluetooth не найден",
+            "not_supported": "Устройство не поддерживается"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "bluetooth_confirm": {
+                "data": {
+                    "region": "Единица",
+                    "tank_type": "Тип резервуара"
+                },
+                "data_description": {
+                    "region": "Единица измерения, выбранная в приложении ROTAREX DIMES: L/kg для Европы, GAL/Lbs для других стран.",
+                    "tank_type": "Тип резервуара, выбранный для этого датчика в приложении ROTAREX DIMES."
+                },
+                "description": "Настроить {name}?\n\nHome Assistant считывает этот датчик напрямую по Bluetooth, поэтому показания обновляются в реальном времени, но только пока датчик находится в зоне действия Bluetooth. Чтобы следить за датчиком вдали от Home Assistant, используйте интеграцию Rotarex DIMES SRG: она получает показания, которые загружает приложение ROTAREX DIMES."
+            },
+            "user": {
+                "data": {
+                    "address": "Устройство",
+                    "region": "Единица",
+                    "tank_type": "Тип резервуара"
+                },
+                "data_description": {
+                    "address": "Датчик Dimes Wave, который нужно настроить.",
+                    "region": "Единица измерения, выбранная в приложении ROTAREX DIMES: L/kg для Европы, GAL/Lbs для других стран.",
+                    "tank_type": "Тип резервуара, выбранный для этого датчика в приложении ROTAREX DIMES."
+                },
+                "description": "Выберите датчик для настройки.\n\nHome Assistant считывает этот датчик напрямую по Bluetooth, поэтому показания обновляются в реальном времени, но только пока датчик находится в зоне действия Bluetooth. Чтобы следить за датчиком вдали от Home Assistant, используйте интеграцию Rotarex DIMES SRG: она получает показания, которые загружает приложение ROTAREX DIMES."
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "level": {
+                "name": "Уровень"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "region": "Единица",
+                    "tank_type": "Тип резервуара"
+                },
+                "data_description": {
+                    "region": "Единица измерения, выбранная в приложении ROTAREX DIMES: L/kg для Европы, GAL/Lbs для других стран.",
+                    "tank_type": "Тип резервуара, выбранный для этого датчика в приложении ROTAREX DIMES."
+                }
+            }
+        }
+    },
+    "selector": {
+        "region": {
+            "options": {
+                "europe": "Европа (L/kg)",
+                "other": "Другие (GAL/Lbs)"
+            }
+        },
+        "tank_type": {
+            "options": {
+                "camping_cylinder": "Camping Cylinder",
+                "camping_smart": "Camping Smart",
+                "camping_tank": "Camping Tank"
+            }
+        }
+    }
+}

@@ -1,0 +1,72 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Gerät ist bereits konfiguriert",
+            "no_devices_found": "Kein Dimes-Wave-Sensor in Bluetooth-Reichweite gefunden",
+            "not_supported": "Gerät wird nicht unterstützt"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "bluetooth_confirm": {
+                "data": {
+                    "region": "Einheit",
+                    "tank_type": "Tanktyp"
+                },
+                "data_description": {
+                    "region": "Die in der ROTAREX DIMES App gewählte Einheit: L/kg für Europa, GAL/Lbs für andere Länder.",
+                    "tank_type": "Der in der ROTAREX DIMES App für diesen Sensor gewählte Tanktyp."
+                },
+                "description": "Möchtest du {name} einrichten?\n\nHome Assistant liest diesen Sensor direkt über Bluetooth: Die Werte sind live, werden aber nur aktualisiert, solange er in Bluetooth-Reichweite ist. Um einen Sensor zu verfolgen, der nicht in der Nähe von Home Assistant ist, verwende stattdessen die Integration Rotarex DIMES SRG, die die von der ROTAREX DIMES App hochgeladenen Werte abruft."
+            },
+            "user": {
+                "data": {
+                    "address": "Gerät",
+                    "region": "Einheit",
+                    "tank_type": "Tanktyp"
+                },
+                "data_description": {
+                    "address": "Der Dimes-Wave-Sensor, den du einrichten möchtest.",
+                    "region": "Die in der ROTAREX DIMES App gewählte Einheit: L/kg für Europa, GAL/Lbs für andere Länder.",
+                    "tank_type": "Der in der ROTAREX DIMES App für diesen Sensor gewählte Tanktyp."
+                },
+                "description": "Wähle den Sensor aus, den du einrichten möchtest.\n\nHome Assistant liest diesen Sensor direkt über Bluetooth: Die Werte sind live, werden aber nur aktualisiert, solange er in Bluetooth-Reichweite ist. Um einen Sensor zu verfolgen, der nicht in der Nähe von Home Assistant ist, verwende stattdessen die Integration Rotarex DIMES SRG, die die von der ROTAREX DIMES App hochgeladenen Werte abruft."
+            }
+        }
+    },
+    "entity": {
+        "sensor": {
+            "level": {
+                "name": "Füllstand"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "region": "Einheit",
+                    "tank_type": "Tanktyp"
+                },
+                "data_description": {
+                    "region": "Die in der ROTAREX DIMES App gewählte Einheit: L/kg für Europa, GAL/Lbs für andere Länder.",
+                    "tank_type": "Der in der ROTAREX DIMES App für diesen Sensor gewählte Tanktyp."
+                }
+            }
+        }
+    },
+    "selector": {
+        "region": {
+            "options": {
+                "europe": "Europa (L/kg)",
+                "other": "Andere (GAL/Lbs)"
+            }
+        },
+        "tank_type": {
+            "options": {
+                "camping_cylinder": "Camping Cylinder",
+                "camping_smart": "Camping Smart",
+                "camping_tank": "Camping Tank"
+            }
+        }
+    }
+}
