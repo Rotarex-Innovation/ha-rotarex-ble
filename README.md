@@ -21,9 +21,11 @@ Home Assistant 2026.11 or later is required. The integration is available in Eng
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Rotarex-Innovation&repository=ha-rotarex-ble&category=integration)
 
-1. Select the button above, or go to **Settings** > **Marketplace** and add this repository: `https://github.com/Rotarex-Innovation/ha-rotarex-ble`.
-2. Install **Rotarex DIMES SRG Bluetooth**.
+1. In Home Assistant, go to **Settings** > **Marketplace** and search for **Rotarex**.
+2. Select **Rotarex DIMES SRG Bluetooth** and install it.
 3. Restart Home Assistant.
+
+You can also open it directly with the button above.
 
 ## Prerequisites
 
