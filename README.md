@@ -19,6 +19,8 @@ Use this integration when your sensors stay near Home Assistant, for example at 
 
 Home Assistant 2026.11 or later is required. The integration is available in English, French, German, Spanish, Russian and Slovak, like the ROTAREX DIMES app, and follows the language of your Home Assistant user.
 
+For a step-by-step guide with screenshots, covering both this integration and the cloud one, see the [installation guide](https://rotarex-innovation.github.io/ha-rotarex/).
+
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Rotarex-Innovation&repository=ha-rotarex-ble&category=integration)
 
 1. In Home Assistant, go to **Settings** > **Marketplace** and search for **Rotarex**.
